@@ -1,0 +1,566 @@
+import React, { useState, useEffect } from 'react';
+import { RefreshCw, Check, X, BookOpen, Filter, BarChart3, Trash2 } from 'lucide-react';
+
+const HanziLearningApp = () => {
+  const hanziData = {
+    salutations: [
+      { hanzi: '你好', pinyin: 'ni hao', translation: 'bonjour' },
+      { hanzi: '谢谢', pinyin: 'xiexie', translation: 'merci' },
+      { hanzi: '再见', pinyin: 'zaijian', translation: 'au revoir' },
+      { hanzi: '对不起', pinyin: 'duibuqi', translation: 'pardon' },
+      { hanzi: '不客气', pinyin: 'bu keqi', translation: 'de rien' },
+      { hanzi: '请', pinyin: 'qing', translation: 'sil vous plait' },
+      { hanzi: '早上好', pinyin: 'zaoshang hao', translation: 'bonjour matin' },
+      { hanzi: '晚安', pinyin: 'wanan', translation: 'bonne nuit' },
+    ],
+    nombres: [
+      { hanzi: '一', pinyin: 'yi', translation: 'un' },
+      { hanzi: '二', pinyin: 'er', translation: 'deux' },
+      { hanzi: '三', pinyin: 'san', translation: 'trois' },
+      { hanzi: '四', pinyin: 'si', translation: 'quatre' },
+      { hanzi: '五', pinyin: 'wu', translation: 'cinq' },
+      { hanzi: '六', pinyin: 'liu', translation: 'six' },
+      { hanzi: '七', pinyin: 'qi', translation: 'sept' },
+      { hanzi: '八', pinyin: 'ba', translation: 'huit' },
+      { hanzi: '九', pinyin: 'jiu', translation: 'neuf' },
+      { hanzi: '十', pinyin: 'shi', translation: 'dix' },
+      { hanzi: '百', pinyin: 'bai', translation: 'cent' },
+      { hanzi: '千', pinyin: 'qian', translation: 'mille' },
+    ],
+    personnes: [
+      { hanzi: '我', pinyin: 'wo', translation: 'je, moi' },
+      { hanzi: '你', pinyin: 'ni', translation: 'tu, toi' },
+      { hanzi: '他', pinyin: 'ta', translation: 'il, lui' },
+      { hanzi: '她', pinyin: 'ta', translation: 'elle' },
+      { hanzi: '们', pinyin: 'men', translation: 'pluriel' },
+      { hanzi: '朋友', pinyin: 'pengyou', translation: 'ami' },
+      { hanzi: '老师', pinyin: 'laoshi', translation: 'professeur' },
+      { hanzi: '学生', pinyin: 'xuesheng', translation: 'etudiant' },
+      { hanzi: '家人', pinyin: 'jiaren', translation: 'famille' },
+      { hanzi: '爸爸', pinyin: 'baba', translation: 'papa' },
+      { hanzi: '妈妈', pinyin: 'mama', translation: 'maman' },
+    ],
+    temps: [
+      { hanzi: '今天', pinyin: 'jintian', translation: 'aujourdhui' },
+      { hanzi: '明天', pinyin: 'mingtian', translation: 'demain' },
+      { hanzi: '昨天', pinyin: 'zuotian', translation: 'hier' },
+      { hanzi: '现在', pinyin: 'xianzai', translation: 'maintenant' },
+      { hanzi: '时间', pinyin: 'shijian', translation: 'temps' },
+      { hanzi: '早上', pinyin: 'zaoshang', translation: 'matin' },
+      { hanzi: '中午', pinyin: 'zhongwu', translation: 'midi' },
+      { hanzi: '晚上', pinyin: 'wanshang', translation: 'soir' },
+      { hanzi: '年', pinyin: 'nian', translation: 'annee' },
+      { hanzi: '月', pinyin: 'yue', translation: 'mois' },
+      { hanzi: '天', pinyin: 'tian', translation: 'jour' },
+    ],
+    verbes: [
+      { hanzi: '是', pinyin: 'shi', translation: 'etre' },
+      { hanzi: '有', pinyin: 'you', translation: 'avoir' },
+      { hanzi: '在', pinyin: 'zai', translation: 'etre a' },
+      { hanzi: '来', pinyin: 'lai', translation: 'venir' },
+      { hanzi: '去', pinyin: 'qu', translation: 'aller' },
+      { hanzi: '说', pinyin: 'shuo', translation: 'dire' },
+      { hanzi: '吃', pinyin: 'chi', translation: 'manger' },
+      { hanzi: '喝', pinyin: 'he', translation: 'boire' },
+      { hanzi: '看', pinyin: 'kan', translation: 'regarder' },
+      { hanzi: '学习', pinyin: 'xuexi', translation: 'etudier' },
+      { hanzi: '喜欢', pinyin: 'xihuan', translation: 'aimer' },
+      { hanzi: '爱', pinyin: 'ai', translation: 'aimer' },
+      { hanzi: '做', pinyin: 'zuo', translation: 'faire' },
+      { hanzi: '买', pinyin: 'mai', translation: 'acheter' },
+      { hanzi: '知道', pinyin: 'zhidao', translation: 'savoir' },
+    ],
+    nourriture: [
+      { hanzi: '水', pinyin: 'shui', translation: 'eau' },
+      { hanzi: '饭', pinyin: 'fan', translation: 'riz' },
+      { hanzi: '茶', pinyin: 'cha', translation: 'the' },
+      { hanzi: '咖啡', pinyin: 'kafei', translation: 'cafe' },
+      { hanzi: '面包', pinyin: 'mianbao', translation: 'pain' },
+      { hanzi: '水果', pinyin: 'shuiguo', translation: 'fruit' },
+      { hanzi: '蔬菜', pinyin: 'shucai', translation: 'legume' },
+      { hanzi: '肉', pinyin: 'rou', translation: 'viande' },
+      { hanzi: '鱼', pinyin: 'yu', translation: 'poisson' },
+      { hanzi: '鸡蛋', pinyin: 'jidan', translation: 'oeuf' },
+    ],
+    lieux: [
+      { hanzi: '家', pinyin: 'jia', translation: 'maison' },
+      { hanzi: '学校', pinyin: 'xuexiao', translation: 'ecole' },
+      { hanzi: '中国', pinyin: 'Zhongguo', translation: 'Chine' },
+      { hanzi: '国', pinyin: 'guo', translation: 'pays' },
+      { hanzi: '城市', pinyin: 'chengshi', translation: 'ville' },
+      { hanzi: '商店', pinyin: 'shangdian', translation: 'magasin' },
+      { hanzi: '医院', pinyin: 'yiyuan', translation: 'hopital' },
+      { hanzi: '饭店', pinyin: 'fandian', translation: 'restaurant' },
+      { hanzi: '公司', pinyin: 'gongsi', translation: 'entreprise' },
+    ],
+    adjectifs: [
+      { hanzi: '好', pinyin: 'hao', translation: 'bon' },
+      { hanzi: '大', pinyin: 'da', translation: 'grand' },
+      { hanzi: '小', pinyin: 'xiao', translation: 'petit' },
+      { hanzi: '多', pinyin: 'duo', translation: 'beaucoup' },
+      { hanzi: '少', pinyin: 'shao', translation: 'peu' },
+      { hanzi: '新', pinyin: 'xin', translation: 'nouveau' },
+      { hanzi: '老', pinyin: 'lao', translation: 'vieux' },
+      { hanzi: '美', pinyin: 'mei', translation: 'beau' },
+      { hanzi: '高', pinyin: 'gao', translation: 'haut' },
+      { hanzi: '快', pinyin: 'kuai', translation: 'rapide' },
+      { hanzi: '慢', pinyin: 'man', translation: 'lent' },
+      { hanzi: '热', pinyin: 're', translation: 'chaud' },
+      { hanzi: '冷', pinyin: 'leng', translation: 'froid' },
+    ],
+    mots_communs: [
+      { hanzi: '的', pinyin: 'de', translation: 'de' },
+      { hanzi: '不', pinyin: 'bu', translation: 'ne pas' },
+      { hanzi: '人', pinyin: 'ren', translation: 'personne' },
+      { hanzi: '这', pinyin: 'zhe', translation: 'ceci' },
+      { hanzi: '那', pinyin: 'na', translation: 'cela' },
+      { hanzi: '个', pinyin: 'ge', translation: 'classificateur' },
+      { hanzi: '到', pinyin: 'dao', translation: 'arriver' },
+      { hanzi: '为', pinyin: 'wei', translation: 'pour' },
+      { hanzi: '和', pinyin: 'he', translation: 'et' },
+      { hanzi: '什么', pinyin: 'shenme', translation: 'quoi' },
+      { hanzi: '多少', pinyin: 'duoshao', translation: 'combien' },
+      { hanzi: '哪里', pinyin: 'nali', translation: 'ou' },
+      { hanzi: '为什么', pinyin: 'weishenme', translation: 'pourquoi' },
+      { hanzi: '怎么', pinyin: 'zenme', translation: 'comment' },
+      { hanzi: '谁', pinyin: 'shei', translation: 'qui' },
+      { hanzi: '书', pinyin: 'shu', translation: 'livre' },
+      { hanzi: '汉字', pinyin: 'hanzi', translation: 'caractere chinois' },
+      { hanzi: '工作', pinyin: 'gongzuo', translation: 'travail' },
+      { hanzi: '钱', pinyin: 'qian', translation: 'argent' },
+    ],
+  };
+
+  const [selectedCategories, setSelectedCategories] = useState(['salutations', 'nombres', 'personnes', 'temps', 'verbes', 'nourriture', 'lieux', 'adjectifs', 'mots_communs']);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [mode, setMode] = useState('learn');
+  const [userAnswer, setUserAnswer] = useState('');
+  const [feedback, setFeedback] = useState(null);
+  const [showCategories, setShowCategories] = useState(false);
+  const [showStats, setShowStats] = useState(false);
+  const [progress, setProgress] = useState({});
+
+  useEffect(() => {
+    loadProgress();
+  }, []);
+
+  const loadProgress = async () => {
+    try {
+      const result = await window.storage.get('hanzi-progress');
+      if (result && result.value) {
+        setProgress(JSON.parse(result.value));
+      }
+    } catch (error) {
+      console.log('Pas de progression sauvegardee');
+    }
+  };
+
+  const saveProgress = async (newProgress) => {
+    try {
+      await window.storage.set('hanzi-progress', JSON.stringify(newProgress));
+      setProgress(newProgress);
+    } catch (error) {
+      console.error('Erreur de sauvegarde:', error);
+    }
+  };
+
+  const resetProgress = async () => {
+    if (window.confirm('Voulez-vous reinitialiser votre progression ?')) {
+      try {
+        await window.storage.delete('hanzi-progress');
+        setProgress({});
+        alert('Progression reinitialisee !');
+      } catch (error) {
+        console.error('Erreur:', error);
+      }
+    }
+  };
+
+  const getCurrentCards = () => {
+    let cards = [];
+    selectedCategories.forEach(cat => {
+      cards = [...cards, ...hanziData[cat].map(card => ({ ...card, category: cat }))];
+    });
+    
+    return cards.sort((a, b) => {
+      const keyA = `${a.hanzi}-${a.pinyin}`;
+      const keyB = `${b.hanzi}-${b.pinyin}`;
+      const progressA = progress[keyA] || { correct: 0, total: 0, lastSeen: 0 };
+      const progressB = progress[keyB] || { correct: 0, total: 0, lastSeen: 0 };
+      
+      if (progressA.total === 0) return -1;
+      if (progressB.total === 0) return 1;
+      
+      const scoreA = progressA.correct / progressA.total;
+      const scoreB = progressB.correct / progressB.total;
+      const timeFactorA = Date.now() - progressA.lastSeen;
+      const timeFactorB = Date.now() - progressB.lastSeen;
+      
+      return (scoreA - timeFactorA / 1000000) - (scoreB - timeFactorB / 1000000);
+    });
+  };
+
+  const cards = getCurrentCards();
+  const currentCard = cards[currentIndex];
+
+  const updateCardProgress = (correct) => {
+    const key = `${currentCard.hanzi}-${currentCard.pinyin}`;
+    const cardProgress = progress[key] || { correct: 0, total: 0, lastSeen: 0 };
+    
+    const newProgress = {
+      ...progress,
+      [key]: {
+        correct: cardProgress.correct + (correct ? 1 : 0),
+        total: cardProgress.total + 1,
+        lastSeen: Date.now(),
+      }
+    };
+    
+    saveProgress(newProgress);
+  };
+
+  const nextCard = () => {
+    setShowAnswer(false);
+    setUserAnswer('');
+    setFeedback(null);
+    setCurrentIndex((currentIndex + 1) % cards.length);
+  };
+
+  const shuffle = () => {
+    const randomIndex = Math.floor(Math.random() * cards.length);
+    setCurrentIndex(randomIndex);
+    setShowAnswer(false);
+    setUserAnswer('');
+    setFeedback(null);
+  };
+
+  const checkAnswer = () => {
+    const correct = userAnswer.toLowerCase().trim() === currentCard.pinyin.toLowerCase().trim();
+    setFeedback(correct);
+    updateCardProgress(correct);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && mode === 'quiz' && userAnswer && !feedback) {
+      checkAnswer();
+    }
+  };
+
+  const toggleCategory = (cat) => {
+    if (selectedCategories.includes(cat)) {
+      if (selectedCategories.length > 1) {
+        setSelectedCategories(selectedCategories.filter(c => c !== cat));
+        setCurrentIndex(0);
+      }
+    } else {
+      setSelectedCategories([...selectedCategories, cat]);
+    }
+  };
+
+  const categoryNames = {
+    salutations: '👋 Salutations',
+    nombres: '🔢 Nombres',
+    personnes: '👥 Personnes',
+    temps: '⏰ Temps',
+    verbes: '🏃 Verbes',
+    nourriture: '🍜 Nourriture',
+    lieux: '🏠 Lieux',
+    adjectifs: '✨ Adjectifs',
+    mots_communs: '📝 Mots communs',
+  };
+
+  const getOverallStats = () => {
+    let totalCards = cards.length;
+    let studiedCards = 0;
+    let masteredCards = 0;
+    
+    cards.forEach(card => {
+      const key = `${card.hanzi}-${card.pinyin}`;
+      const cardProgress = progress[key];
+      if (cardProgress && cardProgress.total > 0) {
+        studiedCards++;
+        if (cardProgress.total >= 3 && cardProgress.correct / cardProgress.total >= 0.8) {
+          masteredCards++;
+        }
+      }
+    });
+    
+    return { totalCards, studiedCards, masteredCards };
+  };
+
+  const stats = getOverallStats();
+  const cardKey = currentCard ? `${currentCard.hanzi}-${currentCard.pinyin}` : null;
+  const cardProgress = cardKey ? (progress[cardKey] || { correct: 0, total: 0 }) : { correct: 0, total: 0 };
+
+  if (!currentCard) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-red-50 via-yellow-50 to-orange-50 p-4 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-2xl text-gray-600 mb-4">Aucune carte disponible</p>
+          <button
+            onClick={() => setShowCategories(true)}
+            className="px-6 py-3 bg-red-600 text-white rounded-lg font-semibold"
+          >
+            Selectionner des categories
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-50 via-yellow-50 to-orange-50 p-4 pb-8">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-6 pt-4">
+          <h1 className="text-4xl font-bold text-red-700 mb-2 flex items-center justify-center gap-2">
+            <BookOpen size={40} />
+            学习汉字
+          </h1>
+          <p className="text-gray-600">Apprends les hanzi avec repetition espacee</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="bg-white rounded-lg shadow-md p-3 text-center">
+            <div className="text-xl font-bold text-blue-600">{stats.totalCards}</div>
+            <div className="text-xs text-gray-600">Total</div>
+          </div>
+          <div className="bg-white rounded-lg shadow-md p-3 text-center">
+            <div className="text-xl font-bold text-orange-600">{stats.studiedCards}</div>
+            <div className="text-xs text-gray-600">Etudies</div>
+          </div>
+          <div className="bg-white rounded-lg shadow-md p-3 text-center">
+            <div className="text-xl font-bold text-green-600">{stats.masteredCards}</div>
+            <div className="text-xs text-gray-600">Maitrises</div>
+          </div>
+        </div>
+
+        <div className="flex gap-2 mb-4">
+          <button
+            onClick={() => setShowCategories(!showCategories)}
+            className="flex-1 py-2 bg-white text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition shadow-md flex items-center justify-center gap-2"
+          >
+            <Filter size={18} />
+            Categories
+          </button>
+          <button
+            onClick={() => setShowStats(!showStats)}
+            className="flex-1 py-2 bg-white text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition shadow-md flex items-center justify-center gap-2"
+          >
+            <BarChart3 size={18} />
+            Stats
+          </button>
+          <button
+            onClick={resetProgress}
+            className="py-2 px-4 bg-white text-red-600 rounded-lg font-semibold hover:bg-gray-50 transition shadow-md"
+          >
+            <Trash2 size={18} />
+          </button>
+        </div>
+
+        {showCategories && (
+          <div className="bg-white rounded-lg shadow-lg p-4 mb-4">
+            <h3 className="font-bold text-lg mb-3 text-gray-800">Selectionner les categories</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {Object.keys(hanziData).map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => toggleCategory(cat)}
+                  className={`p-3 rounded-lg font-semibold transition ${
+                    selectedCategories.includes(cat)
+                      ? 'bg-red-500 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  {categoryNames[cat]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {showStats && (
+          <div className="bg-white rounded-lg shadow-lg p-4 mb-4 max-h-96 overflow-y-auto">
+            <h3 className="font-bold text-lg mb-3 text-gray-800">Progression detaillee</h3>
+            <div className="space-y-2">
+              {cards.map((card, idx) => {
+                const key = `${card.hanzi}-${card.pinyin}`;
+                const prog = progress[key] || { correct: 0, total: 0 };
+                const rate = prog.total > 0 ? Math.round((prog.correct / prog.total) * 100) : 0;
+                
+                return (
+                  <div key={idx} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl font-serif">{card.hanzi}</span>
+                      <span className="text-sm text-gray-600">{card.pinyin}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-gray-600">{prog.correct}/{prog.total}</span>
+                      <div className={`px-2 py-1 rounded text-xs font-semibold ${
+                        rate >= 80 ? 'bg-green-100 text-green-700' :
+                        rate >= 50 ? 'bg-yellow-100 text-yellow-700' :
+                        prog.total > 0 ? 'bg-red-100 text-red-700' :
+                        'bg-gray-100 text-gray-500'
+                      }`}>
+                        {prog.total > 0 ? `${rate}%` : 'Nouveau'}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className="flex gap-2 mb-4">
+          <button
+            onClick={() => {
+              setMode('learn');
+              setShowAnswer(false);
+              setFeedback(null);
+              setUserAnswer('');
+            }}
+            className={`flex-1 py-3 rounded-lg font-semibold transition ${
+              mode === 'learn'
+                ? 'bg-red-600 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            📚 Apprentissage
+          </button>
+          <button
+            onClick={() => {
+              setMode('quiz');
+              setShowAnswer(false);
+              setFeedback(null);
+              setUserAnswer('');
+            }}
+            className={`flex-1 py-3 rounded-lg font-semibold transition ${
+              mode === 'quiz'
+                ? 'bg-red-600 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            ✏️ Quiz
+          </button>
+        </div>
+
+        {cardProgress.total > 0 && (
+          <div className="bg-white rounded-lg shadow-md p-3 mb-4">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-gray-600">Progression:</span>
+              <span className="font-semibold text-gray-800">
+                {cardProgress.correct}/{cardProgress.total} 
+                <span className="ml-2 text-green-600">
+                  ({Math.round((cardProgress.correct / cardProgress.total) * 100)}%)
+                </span>
+              </span>
+            </div>
+          </div>
+        )}
+
+        <div className="bg-white rounded-2xl shadow-2xl p-8 mb-4 min-h-[380px] flex flex-col justify-center">
+          {mode === 'learn' ? (
+            <>
+              <div className="text-center mb-6">
+                <div className="text-sm text-gray-500 mb-2">
+                  {categoryNames[currentCard.category]}
+                </div>
+                <div className="text-8xl mb-6 font-serif">{currentCard.hanzi}</div>
+                {showAnswer && (
+                  <div className="space-y-3">
+                    <div className="text-3xl text-red-600 font-semibold">{currentCard.pinyin}</div>
+                    <div className="text-xl text-gray-700">{currentCard.translation}</div>
+                  </div>
+                )}
+              </div>
+              <button
+                onClick={() => {
+                  setShowAnswer(!showAnswer);
+                  if (!showAnswer) {
+                    updateCardProgress(true);
+                  }
+                }}
+                className="w-full py-4 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-lg font-semibold text-lg hover:from-red-600 hover:to-orange-600 transition shadow-lg"
+              >
+                {showAnswer ? 'Cacher' : 'Montrer'}
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="text-center mb-6">
+                <div className="text-sm text-gray-500 mb-2">
+                  {categoryNames[currentCard.category]}
+                </div>
+                <div className="text-8xl mb-6 font-serif">{currentCard.hanzi}</div>
+                <div className="max-w-md mx-auto">
+                  <input
+                    type="text"
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    placeholder="Tape le pinyin..."
+                    disabled={feedback !== null}
+                    className="w-full px-6 py-4 text-2xl text-center border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 disabled:bg-gray-100"
+                  />
+                </div>
+                {feedback !== null && (
+                  <div className={`mt-6 p-4 rounded-lg ${feedback ? 'bg-green-100' : 'bg-red-100'}`}>
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      {feedback ? (
+                        <>
+                          <Check className="text-green-600" size={28} />
+                          <span className="text-xl font-bold text-green-700">Correct !</span>
+                        </>
+                      ) : (
+                        <>
+                          <X className="text-red-600" size={28} />
+                          <span className="text-xl font-bold text-red-700">Incorrect</span>
+                        </>
+                      )}
+                    </div>
+                    <div className="text-lg text-gray-700">
+                      <div className="font-semibold text-red-600 mb-1">{currentCard.pinyin}</div>
+                      <div>{currentCard.translation}</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              {feedback === null && (
+                <button
+                  onClick={checkAnswer}
+                  disabled={!userAnswer.trim()}
+                  className="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-semibold text-lg hover:from-blue-600 hover:to-purple-600 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Verifier
+                </button>
+              )}
+            </>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            onClick={nextCard}
+            className="py-4 bg-white text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition shadow-md"
+          >
+            Suivant
+          </button>
+          <button
+            onClick={shuffle}
+            className="py-4 bg-white text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition shadow-md flex items-center justify-center gap-2"
+          >
+            <RefreshCw size={20} />
+            Aleatoire
+          </button>
+        </div>
+
+        <div className="mt-4 text-center text-gray-600 text-sm">
+          Carte {currentIndex + 1} sur {cards.length}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HanziLearningApp;
